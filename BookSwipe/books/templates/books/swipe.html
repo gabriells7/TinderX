@@ -1,0 +1,114 @@
+{% extends 'base.html' %} {% block title %}Explorar — BookSwipe{% endblock %}
+{%block content %}
+<div
+  class="relative w-full flex justify-center items-center"
+  style="min-height: 520px"
+>
+  {% if livros %}
+  <div id="cards-wrap" class="relative w-full max-w-md h-[520px]">
+    {% include 'books/swipe_cards_partial.html' %}
+  </div>
+
+  <!-- Buttons moved to card overlay for a more modern Tinder-like UI -->
+  {% else %}
+  <p class="text-gray-600">Nenhum livro encontrado.</p>
+  {% endif %}
+</div>
+{% endblock %} {% block extra_js %}
+<script>
+  // CSRF helper
+  function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== "") {
+      const cookies = document.cookie.split(";");
+      for (let i = 0; i < cookies.length; i++) {
+        const cookie = cookies[i].trim();
+        if (cookie.substring(0, name.length + 1) === name + "=") {
+          cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+          break;
+        }
+      }
+    }
+    return cookieValue;
+  }
+  const csrftoken = getCookie("csrftoken");
+
+  // Card stack behavior
+  const cardsWrap = document.getElementById("cards-wrap");
+  let cards = Array.from(cardsWrap?.querySelectorAll(".swipe-card") || []);
+  let current = 0;
+
+  function showCard(i) {
+    cards.forEach((c, idx) => {
+      c.style.display = idx === i ? "block" : "none";
+      c.style.transform = "translateX(0) rotate(0deg) scale(1)";
+      c.style.opacity = 1;
+    });
+  }
+
+  function doAction(action) {
+    if (!cards[current]) return;
+    const card = cards[current];
+    const livroId = card.dataset.id;
+
+    // animate out
+    if (action === "like") {
+      card.style.transform = "translateX(400px) rotate(15deg)";
+      card.style.opacity = 0;
+    } else {
+      card.style.transform = "translateX(-400px) rotate(-15deg)";
+      card.style.opacity = 0;
+    }
+
+    // send
+    fetch("/api/choice/", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": csrftoken,
+      },
+      body: JSON.stringify({ livro_id: parseInt(livroId, 10), action }),
+    })
+      .then(async (res) => {
+        if (!res.ok) {
+          const t = await res.text();
+          alert("Erro: " + t);
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+      })
+      .finally(() => {
+        // advance
+        current += 1;
+        if (current >= cards.length) {
+          // finished
+          window.location.href = '{% url "recommend" %}';
+        } else {
+          // show next
+          setTimeout(() => showCard(current), 250);
+        }
+      });
+  }
+
+  document
+    .getElementById("btn-like")
+    ?.addEventListener("click", () => doAction("like"));
+  document
+    .getElementById("btn-dislike")
+    ?.addEventListener("click", () => doAction("dislike"));
+
+  // Attach per-card action buttons (overlay) so heart/trash on card work
+  document.querySelectorAll(".action-btn").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      const action = btn.dataset.action;
+      // trigger the same action (operates on current index)
+      doAction(action);
+    });
+  });
+
+  // initialize
+  showCard(current);
+</script>
+{% endblock %}

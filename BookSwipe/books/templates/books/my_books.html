@@ -1,0 +1,66 @@
+{% extends 'base.html' %} {% block title %}Meus Livros — BookSwipe{% endblock %}
+{% block content %}
+<div class="bg-white rounded-lg shadow p-6 max-w-4xl mx-auto space-y-6">
+  <h2 class="text-2xl font-semibold mb-4">Meus livros</h2>
+
+  <div>
+    <h3 class="text-lg font-semibold mb-2">Curtidos ({{ liked|length }})</h3>
+    {% if liked %}
+    <ul class="space-y-2">
+      {% for livro in liked %}
+      <li class="p-3 border rounded flex justify-between items-start">
+        <div>
+          <a
+            href="{% url 'detail' livro.pk %}"
+            class="text-indigo-600 font-semibold"
+            >{{ livro.titulo }}</a
+          >
+          <div class="text-sm text-gray-600">
+            {{ livro.autor }} — {{ livro.ano_publicacao }} • {{ livro.categoria
+            }}
+          </div>
+        </div>
+        <div class="text-sm text-gray-500">Curtido</div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="text-sm text-gray-600">
+      Você ainda não curtiu nenhum livro. Vá para o swipe e clique em ♥️.
+    </p>
+    {% endif %}
+  </div>
+
+  <div>
+    <h3 class="text-lg font-semibold mb-2">Salvos ({{ saved|length }})</h3>
+    {% if saved %}
+    <ul class="space-y-2">
+      {% for livro in saved %}
+      <li class="p-3 border rounded flex justify-between items-start">
+        <div>
+          <a
+            href="{% url 'detail' livro.pk %}"
+            class="text-indigo-600 font-semibold"
+            >{{ livro.titulo }}</a
+          >
+          <div class="text-sm text-gray-600">
+            {{ livro.autor }} — {{ livro.ano_publicacao }} • {{ livro.categoria
+            }}
+          </div>
+        </div>
+        <div class="text-sm text-gray-500">Salvo</div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="text-sm text-gray-600">
+      Você não salvou livros ainda. Use o botão salvar no swipe.
+    </p>
+    {% endif %}
+  </div>
+
+  <div class="text-sm text-gray-500">
+    Total avaliados: {{ total_evaluated }}
+  </div>
+</div>
+{% endblock %}

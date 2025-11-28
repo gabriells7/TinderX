@@ -1,0 +1,16 @@
+{% extends 'base.html' %} {% block title %}Início — BookSwipe{% endblock %} {% block hero %}
+<section class="bg-white rounded-2xl shadow-sm p-6 mb-8">
+  <h1 class="text-3xl font-bold">Bem-vindo ao BookSwipe</h1>
+  <p class="mt-2 text-gray-600">Deslize para descobrir novos livros.</p>
+</section>
+{% endblock %} 
+{% block content %}
+<div class="bg-white rounded-lg shadow p-6">
+  <h2 class="text-2xl font-semibold mb-4">Comece a explorar</h2>
+  <a
+    href="{% url 'browse' %}"
+    class="px-4 py-2 bg-indigo-600 text-white rounded"
+    >Explorar</a
+  >
+</div>
+{% endblock %}

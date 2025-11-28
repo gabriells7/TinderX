@@ -1,0 +1,38 @@
+
+-- Banco de dados SQLite: Top 25 livros mais vendidos no Brasil (lista 2024/2025)
+-- Fonte base: lista pública divulgada pela Amazon Brasil em 2024
+
+CREATE TABLE livros (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    titulo TEXT NOT NULL,
+    autor TEXT,
+    ano_publicacao INTEGER,
+    categoria TEXT
+);
+
+INSERT INTO livros (titulo, autor, ano_publicacao, categoria) VALUES
+('Café com Deus Pai 2024', 'Júnior Rostirola', 2024, 'Religião'),
+('A Biblioteca da Meia-Noite', 'Matt Haig', 2020, 'Ficção'),
+('É Assim que Acaba', 'Colleen Hoover', 2016, 'Romance'),
+('É Assim que Começa', 'Colleen Hoover', 2022, 'Romance'),
+('O Homem Mais Rico da Babilônia', 'George S. Clason', 1926, 'Finanças'),
+('Tudo é Rio', 'Carla Madeira', 2014, 'Ficção'),
+('A Psicologia Financeira', 'Morgan Housel', 2020, 'Finanças'),
+('Verity', 'Colleen Hoover', 2018, 'Romance'),
+('Perigoso!', 'Tim Warnes', 2016, 'Infantil'),
+('Como Fazer Amigos e Influenciar Pessoas', 'Dale Carnegie', 1936, 'Autoajuda'),
+('Hábitos Atômicos', 'James Clear', 2018, 'Autoajuda'),
+('O Milagre da Manhã', 'Hal Elrod', 2012, 'Autoajuda'),
+('O Poder da Ação', 'Paulo Vieira', 2015, 'Autoajuda'),
+('O Pequeno Príncipe', 'Antoine de Saint-Exupéry', 1943, 'Ficção'),
+('1984', 'George Orwell', 1949, 'Ficção'),
+('A Garota do Lago', 'Charlie Donlea', 2016, 'Suspense'),
+('A Cinco Passos de Você', 'Rachael Lippincott', 2018, 'Romance'),
+('A Rainha Vermelha', 'Victoria Aveyard', 2015, 'Fantasia'),
+('Harry Potter e a Pedra Filosofal', 'J.K. Rowling', 1997, 'Fantasia'),
+('O Duque e Eu', 'Julia Quinn', 2000, 'Romance'),
+('O Segredo', 'Rhonda Byrne', 2006, 'Autoajuda'),
+('O Alquimista', 'Paulo Coelho', 1988, 'Ficção'),
+('O Poder do Hábito', 'Charles Duhigg', 2012, 'Autoajuda'),
+('Mindset', 'Carol S. Dweck', 2006, 'Psicologia'),
+('A Coragem de Ser Imperfeito', 'Brené Brown', 2012, 'Autoajuda');
